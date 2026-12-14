@@ -1,0 +1,18 @@
+name: Allowed pull request target control
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  marker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Emit trusted marker only
+        run: |
+          echo "POLICY_PATH_MARKER=ALLOWED"
+          echo "EVENT_NAME=${{ github.event_name }}"
+          echo "WORKFLOW_REF=${{ github.workflow_ref }}"
